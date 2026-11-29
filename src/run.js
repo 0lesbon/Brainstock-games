@@ -147,7 +147,7 @@ async function main() {
     const pref = ranked.filter((s) => s.category === ranked[0]?.category).slice(0, 22).map((s) => ({ ...s, preferred: true }));
     const others = ranked.filter((s) => s.category !== ranked[0]?.category).slice(0, 14);
     const pool = [...pref, ...others];
-    story = pool.length > 1 ? await chooseStory(pool, cfg.script) : ranked[0];
+    story = pool.length > 1 ? await chooseStory(pool, cfg.script, history.published.slice(-40).map((p) => p.title)) : ranked[0];
     if (!story) {
       console.log("[news] nenhuma notícia nova; encerrando.");
       return;

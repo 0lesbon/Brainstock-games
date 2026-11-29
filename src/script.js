@@ -163,11 +163,12 @@ Dê nota mental a cada candidata e escolha a de maior nota:
 Dê preferência ao assunto marcado como [PREFERIDO], mas escolha outro se ele for claramente mais forte nesses critérios.
 DESCARTE: propaganda ou prêmio de empresa, resultado trimestral, serviço do dia (fase da Lua, previsão do tempo, cotação), listas de compras/filmes/ofertas, eventos institucionais, política partidária, crimes e tragédias.`;
 
-export async function chooseStory(candidates, cfg) {
+export async function chooseStory(candidates, cfg, recentTitles = []) {
+  const recent = recentTitles.length ? `\n\nJÁ PUBLICADOS nos últimos dias (NÃO escolha notícia sobre o mesmo assunto, mesmo vinda de outro site ou com outro título):\n${recentTitles.map((t) => `- ${t}`).join("\n")}` : "";
   const list = candidates.map((c, i) => `${i}. ${c.preferred ? "[PREFERIDO] " : ""}[${c.source}] ${c.title}${c.description ? ` — ${c.description.slice(0, 160)}` : ""}`).join("\n");
   for (const p of providers(cfg)) {
     try {
-      const r = await callModel(p, { system: CHOOSE_SYSTEM + learnings(), user: `Notícias candidatas:\n${list}`, schema: CHOOSE_SCHEMA, cfg, effort: "low" });
+      const r = await callModel(p, { system: CHOOSE_SYSTEM + learnings(), user: `Notícias candidatas:\n${list}${recent}`, schema: CHOOSE_SCHEMA, cfg, effort: "low" });
       const pick = candidates[r.index];
       if (pick) {
         console.log(`[news] ${p} escolheu #${r.index} de ${candidates.length}: ${r.reason}`);
