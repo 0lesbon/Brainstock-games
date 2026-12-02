@@ -168,7 +168,7 @@ export function planSegments({ duration, hasArticle, images, secondsEach = 4.5 }
   const videoFirst = images.filter((m) => m.type === "video").length >= 2;
   if (videoFirst) {
     if (hasArticle) segs.push({ type: "print", dur: Math.min(4, rest * 0.15) }), (rest -= segs[segs.length - 1].dur);
-    const base = (m) => (m.type === "video" ? 6 : 3.5);
+    const base = (m) => (m.type === "video" ? 4 : 3);
     const natural = images.reduce((n, m) => n + base(m), 0);
     const factor = Math.min(1.5, Math.max(1, rest / natural));
     const used = new Map();

@@ -50,8 +50,19 @@ QUALIDADE (o que separa um vídeo viral de um vídeo esquecível):
 - PROIBIDO frases vazias e genéricas, como: "isso mostra a importância de...", "o futuro é promissor", "o mercado está mudando", "protegendo seu futuro", "isso pode mudar tudo", "fique ligado", "é impressionante". Diga O QUE muda e PARA QUEM.
 - Exemplo de frase fraca: "A descoberta pode ajudar a ciência no futuro." Forte: "Com isso, um exame que hoje leva duas semanas pode sair em vinte minutos."
 
+TOM DE VOZ (obrigatório): AMIGO CONTANDO UMA HISTÓRIA NO BAR, com o SUSPENSE de documentário nas viradas.
+- Fale como gente fala, não como jornal: "pra", "tá", "olha só", "sabe o que é pior?", "aí que vem", "cara". Nada de "conforme", "segundo especialistas", "de acordo com", "ressalta-se", "o estudo aponta".
+- Comece no meio da ação, como quem já está contando: "Largaram cinco vacas numa ilha no meio do nada." (e não "Pesquisadores franceses estudaram um rebanho...").
+- Frases MUITO curtas (média de 8 palavras). Pode usar frase de uma palavra só ("Duas mil."). Ponto final cria pausa e suspense.
+- Nas viradas, mude para o tom de documentário: pausa, frase curta, revelação ("E aí… ninguém voltou pra buscar.").
+- Pergunte para quem assiste no meio ("Sabe como?", "Adivinha o que acharam?") e responda logo depois.
+- Um novo gancho a cada 10–15 segundos ("Mas o mais estranho vem agora.", "Só que tem um detalhe.").
+- Nomes de instituição, cientista e revista só se forem essenciais e no fim; o que importa é a história.
+- Números grandes por extenso e em contraste ("cinco vacas… duas mil").
+- A última frase da história deve se ligar ao gancho do começo (loop), antes do convite para seguir.
+
 REGRAS:
-- Português do Brasil falado, tom de amigo empolgado contando uma novidade: direto, leve, energético, sem gírias forçadas e sem opinião política.
+- Português do Brasil falado, sem gírias de nicho, palavrão ou opinião política.
 - Verdade acima de tudo: use apenas fatos do material. Nunca invente números, nomes, falas ou datas. Gancho chamativo SIM, mentira ou exagero NÃO.
 - Reescreva com suas palavras; não copie frases da matéria.
 - Escrito para ser falado: frases curtas, ritmo rápido, uma ideia por frase, números por extenso quando ajudar a leitura. Sem emojis, hashtags ou markdown na narração.
