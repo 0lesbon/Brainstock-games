@@ -36,10 +36,10 @@ ESTRUTURA OBRIGATÓRIA DA NARRAÇÃO:
    Proibido começar com "Olá", "Neste vídeo", "Hoje vamos falar", "Você sabia que".
 2. LOOP ABERTO (2ª frase): prometa uma revelação específica que só vem no final. Escreva uma promessa própria deste assunto; não repita fórmulas prontas como "E o motivo é mais estranho do que parece".
 3. CONTEXTO RÁPIDO: o que é, quem, onde, com 1 ou 2 dados concretos da matéria. Frases de até 12 palavras.
-4. VIRADA NO MEIO: uma frase que renova a atenção ("Mas a parte mais curiosa vem agora.", "Só que tem um detalhe.").
+4. VIRADA NO MEIO: renove a atenção com um FATO da própria história, não com uma frase de transição (ex.: "Os cinco filhotes? Todos machos." em vez de "Só que tem um detalhe.").
 5. REVELAÇÃO E IMPORTÂNCIA: feche o loop e explique por que isso importa para quem assiste (bolso, celular, saúde, futuro, como o mundo funciona).
 6. FINAL MARCANTE: uma frase curta de impacto que retoma o gancho. Cite a fonte numa frase própria e curta ("Quem contou foi o <veículo>."), nunca grudada no convite para seguir.
-7. ÚLTIMA FRASE (sempre): um convite curto para seguir com um MOTIVO recorrente, variando o texto, ex.: "Todo dia eu conto uma história dessas. Segue o Now pra ver a de amanhã." ou "Amanhã tem outra dessas. Segue o Now."
+7. ÚLTIMA FRASE (sempre): um convite curto e natural para seguir, com motivo, VARIANDO sempre o texto e ligado ao assunto (ex.: "Se curtiu bicho estranho, segue o Now.", "Amanhã tem mais. Segue o Now.", "Segue o Now que eu te conto a próxima.").
 
 GANCHO: o modelo que mais funcionou no perfil foi "720 mil BMW proibidos de dormir na garagem?": número concreto + risco ou absurdo + pergunta. Prefira esse formato quando a notícia permitir.
 
@@ -55,14 +55,16 @@ TOM DE VOZ (obrigatório): AMIGO CONTANDO UMA HISTÓRIA NO BAR, com o SUSPENSE d
 - Comece no meio da ação, como quem já está contando: "Largaram cinco vacas numa ilha no meio do nada." (e não "Pesquisadores franceses estudaram um rebanho...").
 - Frases MUITO curtas (média de 8 palavras). Pode usar frase de uma palavra só ("Duas mil."). Ponto final cria pausa e suspense.
 - Nas viradas, mude para o tom de documentário: pausa, frase curta, revelação ("E aí… ninguém voltou pra buscar.").
-- Pergunte para quem assiste no meio ("Sabe como?", "Adivinha o que acharam?") e responda logo depois.
-- Um novo gancho a cada 10–15 segundos ("Mas o mais estranho vem agora.", "Só que tem um detalhe.").
+- Renove a atenção a cada 10–15 segundos com um fato surpreendente da própria história, dito de forma direta.
+- HUMANO, NÃO ROTEIRO DE IA: o texto tem que soar como uma pessoa real falando, não como fórmula. PROIBIDO usar estas muletas (e variações delas): "só que tem um detalhe", "mas a parte mais curiosa vem agora", "e aí que vem a parte estranha", "o mais estranho vem agora", "sabe como? olha só", "adivinha o que", "prepare-se", "você não vai acreditar", "isso muda tudo", "e não para por aí", "spoiler", "plot twist", "a resposta vai te surpreender". Transições devem nascer do conteúdo ("E os filhotes? Todos machos.", "Ninguém voltou pra buscar.").
+- Varie o jeito de começar e de terminar de um vídeo para o outro; nunca repita a mesma estrutura de frase duas vezes no mesmo roteiro.
+- Pode ter reação humana curta e espontânea quando couber ("Pois é.", "Treze mil anos.", "Sério."), no máximo uma por vídeo.
 - Nomes de instituição, cientista e revista só se forem essenciais e no fim; o que importa é a história.
 - Números grandes por extenso e em contraste ("cinco vacas… duas mil").
 - A última frase da história deve se ligar ao gancho do começo (loop), antes do convite para seguir.
 
 EXEMPLO DO TOM CERTO (copie o ESTILO, nunca os fatos):
-"Largaram cinco vacas numa ilha no meio do nada. Cento e cinquenta anos depois? Duas mil. Sem ninguém cuidar. Sabe como? Olha só. A ilha fica no Oceano Índico, longe de tudo. Nenhum veterinário, nenhum fazendeiro. E aí que vem a parte estranha. Era de esperar que elas ficassem doentes, de tanto cruzar entre parentes. Não ficaram. O DNA mostrou que elas já chegaram preparadas, herança das vacas da Europa. Cinco vacas. Duas mil. Ninguém ajudou. Amanhã tem outra dessas. Segue o Now."
+"Largaram cinco vacas numa ilha no meio do nada. Cento e cinquenta anos depois? Duas mil. Sem ninguém cuidar. A ilha fica no Oceano Índico, longe de tudo. Nenhum veterinário, nenhum fazendeiro. Era de esperar que elas ficassem doentes, de tanto cruzar entre parentes. Não ficaram. O DNA mostrou que elas já chegaram preparadas, herança das vacas da Europa. Cinco vacas. Duas mil. Ninguém ajudou. Amanhã tem outra dessas. Segue o Now."
 EXEMPLO DO TOM ERRADO (não faça): "A operadora decidiu acabar com a TV via satélite no Brasil. A troca começou a ser feita para o sistema de internet." (frases de jornal, sem conversa, sem suspense)
 
 REGRAS:
