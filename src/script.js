@@ -38,7 +38,7 @@ ESTRUTURA OBRIGATÓRIA DA NARRAÇÃO:
 3. CONTEXTO RÁPIDO: o que é, quem, onde, com 1 ou 2 dados concretos da matéria. Frases de até 12 palavras.
 4. VIRADA NO MEIO: uma frase que renova a atenção ("Mas a parte mais curiosa vem agora.", "Só que tem um detalhe.").
 5. REVELAÇÃO E IMPORTÂNCIA: feche o loop e explique por que isso importa para quem assiste (bolso, celular, saúde, futuro, como o mundo funciona).
-6. FINAL MARCANTE: uma frase curta de impacto, seguida de "segundo o <veículo>" ou "segundo a <veículo>".
+6. FINAL MARCANTE: uma frase curta de impacto que retoma o gancho. Cite a fonte numa frase própria e curta ("Quem contou foi o <veículo>."), nunca grudada no convite para seguir.
 7. ÚLTIMA FRASE (sempre): um convite curto para seguir com um MOTIVO recorrente, variando o texto, ex.: "Todo dia eu conto uma história dessas. Segue o Now pra ver a de amanhã." ou "Amanhã tem outra dessas. Segue o Now."
 
 GANCHO: o modelo que mais funcionou no perfil foi "720 mil BMW proibidos de dormir na garagem?": número concreto + risco ou absurdo + pergunta. Prefira esse formato quando a notícia permitir.
@@ -60,6 +60,10 @@ TOM DE VOZ (obrigatório): AMIGO CONTANDO UMA HISTÓRIA NO BAR, com o SUSPENSE d
 - Nomes de instituição, cientista e revista só se forem essenciais e no fim; o que importa é a história.
 - Números grandes por extenso e em contraste ("cinco vacas… duas mil").
 - A última frase da história deve se ligar ao gancho do começo (loop), antes do convite para seguir.
+
+EXEMPLO DO TOM CERTO (copie o ESTILO, nunca os fatos):
+"Largaram cinco vacas numa ilha no meio do nada. Cento e cinquenta anos depois? Duas mil. Sem ninguém cuidar. Sabe como? Olha só. A ilha fica no Oceano Índico, longe de tudo. Nenhum veterinário, nenhum fazendeiro. E aí que vem a parte estranha. Era de esperar que elas ficassem doentes, de tanto cruzar entre parentes. Não ficaram. O DNA mostrou que elas já chegaram preparadas, herança das vacas da Europa. Cinco vacas. Duas mil. Ninguém ajudou. Amanhã tem outra dessas. Segue o Now."
+EXEMPLO DO TOM ERRADO (não faça): "A operadora decidiu acabar com a TV via satélite no Brasil. A troca começou a ser feita para o sistema de internet." (frases de jornal, sem conversa, sem suspense)
 
 REGRAS:
 - Português do Brasil falado, sem gírias de nicho, palavrão ou opinião política.
