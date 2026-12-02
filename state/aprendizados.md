@@ -9,7 +9,7 @@ Quase todo o alcance vem de 2 vídeos. O problema principal é transformar quem 
 - Histórias de animais, corpo humano e natureza com mistério resolvido no fim (vacas, catarro de baleia 2 mil, camarão 1,5 mil, IA que lê o cérebro 2,1 mil, dinossauro de US$ 47 milhões 1,7 mil).
 - Alerta útil que a pessoa encaminha pra alguém específico (recall, golpe que afeta muita gente): o BMW teve 188 compartilhamentos. Feche com "manda pra quem tem..." citando o grupo exato.
 - Duração: até 55 s funciona quando a história prende (vacas tinha 54 s). Não corte a virada da história para encurtar.
-- Final para converter em seguidor: dê um motivo concreto e recorrente, ex.: "Todo dia eu conto uma história dessas. Segue o Now pra ver a de amanhã." (em vez de só "Segue o Now").
+- Final para converter em seguidor: dê um motivo para seguir, mas VARIE a frase em todo vídeo e ligue ao assunto (nunca repita a mesma frase de encerramento).
 
 ## Evite
 - Notícia de produto ou empresa sem número chocante nem consequência pessoal: Chrome comendo RAM (202), Microsoft fora do ar (293), recall da Ranger (179), IA que confundiu Doritos (205), GTA 6 golpe (560).
@@ -19,4 +19,4 @@ Quase todo o alcance vem de 2 vídeos. O problema principal é transformar quem 
 
 ## Testes da semana
 - Em todo roteiro, testar o formato "número pequeno → número enorme" já na manchete e na primeira frase.
-- Fechar com a chamada de seguir com motivo recorrente ("todo dia uma história dessas") e comparar os seguidores ganhos por vídeo.
+- Fechar com chamadas de seguir variadas e ligadas ao assunto, e comparar os seguidores ganhos por vídeo.
