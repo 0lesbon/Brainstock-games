@@ -51,7 +51,7 @@ jobs:
       - id: decide
         name: É hora de um vídeo?
         run: |
-          if [ "${{ inputs.forcar }}" = "true" ] || [ "${{ inputs.publicar }}" = "false" ] || [ -n "${{ inputs.url }}" ] || [ "${{ inputs.modo }}" = "carrossel" ] || [ "${{ inputs.modo }}" = "newsletter" ] || [ "${{ inputs.modo }}" = "vinheta" ]; then
+          if [ "${{ inputs.forcar }}" = "true" ] || [ "${{ inputs.publicar }}" = "false" ] || [ -n "${{ inputs.url }}" ] || [ "${{ inputs.modo }}" = "carrossel" ] || [ "${{ inputs.modo }}" = "newsletter" ] || [ "${{ inputs.modo }}" = "vinheta" ] || [ "${{ inputs.modo }}" = "vozes" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; echo "[agenda] disparo manual forçado"
           else
             node src/should-run.js
@@ -112,6 +112,7 @@ jobs:
           if [ "$INPUT_MODO" = "carrossel" ]; then ARGS+=(--modo carrossel --tema "${INPUT_TEMA:-todos}"); fi
           if [ "$INPUT_MODO" = "newsletter" ]; then ARGS+=(--modo newsletter); fi
           # vinheta: gera uma vez a vinheta de encerramento (fica no artefato para aprovar e salvar em marca/)
+          if [ "$INPUT_MODO" = "vozes" ]; then node src/vozes.js; exit 0; fi
           if [ "$INPUT_MODO" = "vinheta" ]; then node src/vinheta.js --out out/vinheta/vinheta.mp4; exit 0; fi
           node src/run.js "${ARGS[@]}"
 
