@@ -27,6 +27,8 @@ const flag = (f) => args.includes(f);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
+// --vinheta liga a vinheta só nesta execução (para testar antes de ativar em config.json)
+if (process.argv.includes("--vinheta")) cfg.vinheta = { ...cfg.vinheta, ativa: true };
 const historyPath = path.join(ROOT, "state", "history.json");
 const history = JSON.parse(fs.readFileSync(historyPath, "utf8"));
 

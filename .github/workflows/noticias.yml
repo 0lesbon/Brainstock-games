@@ -24,6 +24,10 @@ on:
         description: "noticia (print + fotos), video (vídeo da NASA narrado), carrossel, newsletter ou vinheta"
         required: false
         default: "noticia"
+      vinheta:
+        description: "Colar a vinheta no fim só nesta execução (teste)"
+        type: boolean
+        default: false
       forcar:
         description: "Gerar agora, ignorando o limite diário e o horário"
         type: boolean
@@ -105,10 +109,12 @@ jobs:
           INPUT_PUBLICAR: ${{ inputs.publicar }}
           INPUT_MODO: ${{ inputs.modo }}
           INPUT_TEMA: ${{ inputs.tema }}
+          INPUT_VINHETA: ${{ inputs.vinheta }}
         run: |
           ARGS=()
           if [ -n "$INPUT_URL" ]; then ARGS+=(--url "$INPUT_URL"); fi
           if [ "$INPUT_PUBLICAR" = "false" ]; then ARGS+=(--no-publish); fi
+          if [ "$INPUT_VINHETA" = "true" ]; then ARGS+=(--vinheta); fi
           if [ "$INPUT_MODO" = "video" ]; then ARGS+=(--modo video); fi
           if [ "$INPUT_MODO" = "carrossel" ]; then ARGS+=(--modo carrossel --tema "${INPUT_TEMA:-todos}"); fi
           if [ "$INPUT_MODO" = "newsletter" ]; then ARGS+=(--modo newsletter); fi
