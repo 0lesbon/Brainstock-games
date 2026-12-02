@@ -353,7 +353,8 @@
   },
   "vinheta": {
     "arquivo": "marca/vinheta.mp4",
-    "ativa": false,
-    "_ativa": "true: cola marca/vinheta.mp4 no fim de cada vídeo e o roteiro deixa de terminar com o convite para seguir (a vinheta já faz isso)"
+    "ativa": true,
+    "_ativa": "true: cola marca/vinheta.mp4 no fim de cada vídeo e o roteiro deixa de terminar com o convite para seguir (a vinheta já faz isso)",
+    "_voz": "A frase falada vem de marca/vinheta-voz.mp3 (sua voz, recortada de um vídeo). Para refazer: node src/vinheta.js --voz-arquivo marca/vinheta-voz.mp3 --out marca/vinheta.mp4"
   }
 }

@@ -1,7 +1,7 @@
 // Vinheta de encerramento do @now.noticias (gerada UMA vez e guardada em marca/vinheta.mp4).
-//   node src/vinheta.js [--out out/vinheta/vinheta.mp4] [--sem-voz]
+//   node src/vinheta.js [--out out/vinheta/vinheta.mp4] [--sem-voz] [--voz-arquivo marca/vinheta-voz.mp3]
 // Logo NOW entra com zoom, a bolinha vermelha "acende" e pulsa, aparece "@now.noticias · Segue pra mais"
-// e a voz fixa do perfil diz "Segue o Now." por cima de um whoosh.
+// e a sua voz diz "Siga para não perder nenhuma." (marca/vinheta-voz.mp3, recortada de um vídeo) por cima de um whoosh.
 // appendVinheta() cola a vinheta no fim de qualquer vídeo pronto.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -35,7 +35,7 @@ html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#0b0f19
 #follow b{color:${accent}}
 </style></head><body><div id="bg"></div><div id="glow"></div>
 <div id="logo"><div id="now">NOW<div class="ring" id="r1"></div><div class="ring" id="r2"></div><div id="dot"></div></div><div id="sub">NOTÍCIAS</div></div>
-<div id="cta"><div id="handle">@now.noticias</div><div id="follow">Segue pra <b>mais</b> ➜</div></div>
+<div id="cta"><div id="handle">@now.noticias</div><div id="follow">Siga pra não perder <b>nenhuma</b> ➜</div></div>
 <script>
 const $=(id)=>document.getElementById(id);
 const cl=(x)=>Math.max(0,Math.min(1,x));
@@ -81,14 +81,17 @@ function makeWhoosh(out) {
   ]);
 }
 
-export async function buildVinheta({ cfg, outMp4, withVoice = true, text = "Segue o Now." }) {
+export async function buildVinheta({ cfg, outMp4, withVoice = true, voiceFile = null, text = "Siga para não perder nenhuma." }) {
   const dir = path.join(path.dirname(outMp4), "vinheta-tmp");
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
 
   let voiceMp3 = null;
   let duration = 3;
-  if (withVoice) {
+  if (voiceFile) {
+    voiceMp3 = voiceFile; // frase já gravada (ex.: marca/vinheta-voz.mp3): não gasta ElevenLabs
+    duration = Math.max(3, VOICE_AT + probe(voiceMp3) + 0.6);
+  } else if (withVoice) {
     voiceMp3 = path.join(dir, "voz.mp3");
     const voice = pickVoice(cfg.voice, 0);
     await narrate(text, cfg.voice, voiceMp3, voice);
@@ -139,6 +142,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const outMp4 = path.resolve(outIdx >= 0 ? args[outIdx + 1] : "out/vinheta/vinheta.mp4");
   fs.mkdirSync(path.dirname(outMp4), { recursive: true });
   const cfg = JSON.parse(fs.readFileSync(new URL("../config.json", import.meta.url)));
-  const { duration } = await buildVinheta({ cfg, outMp4, withVoice: !args.includes("--sem-voz") });
+  const vIdx = args.indexOf("--voz-arquivo");
+  const voiceFile = vIdx >= 0 ? path.resolve(args[vIdx + 1]) : null;
+  const { duration } = await buildVinheta({ cfg, outMp4, withVoice: !args.includes("--sem-voz"), voiceFile });
   console.log(`[vinheta] ${outMp4} (${duration.toFixed(1)}s)`);
 }
