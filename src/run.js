@@ -128,10 +128,48 @@ async function mainNewsletter() {
   if (!flag("--no-publish") && emailReady()) console.log(`[newsletter] e-mail enviado (${await emailNewsletter({ ...ed, outDir })})`);
 }
 
+// Fila: vídeos já prontos (fila/<id>/video.mp4, capa.png, post.json com "liberarEm") saem antes de gerar um novo.
+const filaDir = path.join(ROOT, "fila");
+function filaItems() {
+  if (!fs.existsSync(filaDir)) return [];
+  return fs.readdirSync(filaDir)
+    .filter((d) => fs.existsSync(path.join(filaDir, d, "post.json")))
+    .map((d) => ({ dir: path.join(filaDir, d), ...JSON.parse(fs.readFileSync(path.join(filaDir, d, "post.json"), "utf8")) }))
+    .sort((a, b) => String(a.liberarEm || "").localeCompare(String(b.liberarEm || "")));
+}
+
+async function sendFromQueue(item) {
+  const { record, duration = 30 } = item;
+  const script = record.script;
+  const story = { id: record.id, title: record.title, link: record.link, source: record.source, category: record.category };
+  const files = { video: path.join(item.dir, "video.mp4"), cover: path.join(item.dir, "capa.png") };
+  console.log(`[fila] enviando vídeo pronto: ${record.title}`);
+  let downloadUrl = null;
+  try {
+    const tags = (script.hashtags || []).map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ");
+    const meta = { id: story.id, headline: script.headline, category: story.category, source: story.source, voice: record.voice, duration, hashtags: script.hashtags || [] };
+    const body = `${script.caption}\n\n${tags}\n\n<!--now-meta ${JSON.stringify(meta)} -->`;
+    downloadUrl = (await uploadToGithubRelease({ tag: `video-${story.id}`, name: script.headline, files: [files.video, files.cover], body }))["video.mp4"];
+  } catch (err) {
+    console.warn(`[fila] sem link de download (${err.message}); o vídeo vai só em anexo.`);
+  }
+  const id = await sendVideoEmail({ script, story, voiceName: record.voice, duration, videoPath: files.video, coverPath: files.cover, downloadUrl });
+  console.log(`[fila] e-mail enviado (${id})`);
+  history.published.push({ ...record, script: undefined, createdAt: new Date().toISOString(), videoUrl: downloadUrl, emailedAt: new Date().toISOString() });
+  history.published = history.published.slice(-500);
+  fs.writeFileSync(historyPath, JSON.stringify(history, null, 2) + "\n");
+  fs.rmSync(item.dir, { recursive: true, force: true });
+}
+
 async function main() {
   if (opt("--modo") === "newsletter") return mainNewsletter();
   if (opt("--modo") === "carrossel") return mainCarousel();
   if (opt("--modo") === "video") return mainVideo();
+  const fila = filaItems();
+  if (!opt("--url") && !flag("--no-publish") && !flag("--dry-run") && emailReady()) {
+    const due = fila.find((f) => !f.liberarEm || new Date(f.liberarEm) <= new Date());
+    if (due) return sendFromQueue(due);
+  }
   // 1. Notícia
   let story;
   const manualUrl = opt("--url");
@@ -145,13 +183,15 @@ async function main() {
     console.log(`[news] ${items.length} itens nos feeds`);
     const rotation = cfg.categories?.rotation || [];
     const preferCategory = opt("--category") || rotation[history.published.length % Math.max(1, rotation.length)];
-    const ranked = rankStories(items, { history, preferCategory, ...cfg.selection });
+    // notícias que já estão prontas na fila não podem ser escolhidas de novo
+    const queued = { published: [...history.published, ...fila.map((f) => f.record)] };
+    const ranked = rankStories(items, { history: queued, preferCategory, ...cfg.selection });
     // a IA escolhe, entre as candidatas do assunto da vez, a com mais potencial (descarta propaganda, serviço, listas)
     // candidatas: o assunto da vez (preferido) + as mais fortes dos outros assuntos
     const pref = ranked.filter((s) => s.category === ranked[0]?.category).slice(0, 22).map((s) => ({ ...s, preferred: true }));
     const others = ranked.filter((s) => s.category !== ranked[0]?.category).slice(0, 14);
     const pool = [...pref, ...others];
-    story = pool.length > 1 ? await chooseStory(pool, cfg.script, history.published.slice(-40).map((p) => p.title)) : ranked[0];
+    story = pool.length > 1 ? await chooseStory(pool, cfg.script, [...history.published.slice(-40), ...fila.map((f) => f.record)].map((p) => p.title)) : ranked[0];
     if (!story) {
       console.log("[news] nenhuma notícia nova; encerrando.");
       return;

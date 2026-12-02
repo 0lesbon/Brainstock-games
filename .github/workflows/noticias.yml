@@ -134,10 +134,10 @@ jobs:
 
       - name: Salvar histórico (evita repetir notícia)
         run: |
-          if ! git diff --quiet state/history.json; then
+          if [ -n "$(git status --porcelain state/history.json fila)" ]; then
             git config user.name "noticias-bot"
             git config user.email "noticias-bot@users.noreply.github.com"
-            git add state/history.json
+            git add -A state/history.json fila
             git commit -m "Histórico: nova notícia publicada"
             git pull --rebase -q origin "$GITHUB_REF_NAME" || true
             git push
