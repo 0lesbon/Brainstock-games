@@ -14,6 +14,9 @@ export function pickVoice(voiceCfg, index) {
   const mine = own.map((id) => ({ provider: "elevenlabs", name: "sua voz", id }));
   const eleven = [...mine, ...defaults];
 
+  // voz fixa do perfil: sempre a sua voz (secret ELEVENLABS_VOICE_ID)
+  if (voiceCfg.fixed === "own" && mine.length && provider !== "google") return mine[0];
+
   // elevenlabs: vozes padrão na maioria dos vídeos e a sua voz a cada "ownVoiceEvery" vídeos
   if (provider === "elevenlabs" && mine.length && defaults.length) {
     const every = Math.max(2, voiceCfg.ownVoiceEvery || 3);

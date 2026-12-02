@@ -174,6 +174,8 @@
   },
   "voice": {
     "provider": "elevenlabs",
+    "fixed": "own",
+    "_fixed": "\"own\": todos os vídeos com a sua voz (ELEVENLABS_VOICE_ID). Tire esta linha para voltar a alternar vozes.",
     "_provider": "elevenlabs (padrão) | google | misto. Na ElevenLabs: vozes padrão na maioria dos vídeos e a sua voz (secret ELEVENLABS_VOICE_ID) a cada \"ownVoiceEvery\" vídeos",
     "ownVoiceEvery": 3,
     "googleSpeakingRate": 1.1,
@@ -348,5 +350,10 @@
       "tiktok": "https://www.tiktok.com/@now.noticias",
       "youtube": "https://www.youtube.com/channel/UCR3xiBlxbUYa4tcKCDrfxFQ"
     }
+  },
+  "vinheta": {
+    "arquivo": "marca/vinheta.mp4",
+    "ativa": false,
+    "_ativa": "true: cola marca/vinheta.mp4 no fim de cada vídeo e o roteiro deixa de terminar com o convite para seguir (a vinheta já faz isso)"
   }
 }

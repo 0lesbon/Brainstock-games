@@ -13,6 +13,7 @@ import { captureArticle, renderCover } from "./screenshot.js";
 import { writeScript, chooseStory } from "./script.js";
 import { narrate, pickVoice } from "./tts.js";
 import { renderVideo } from "./video.js";
+import { appendVinheta } from "./vinheta.js";
 import { collectImages } from "./images.js";
 import { uploadToGithubRelease, buildMetricoolPost, scheduleOnMetricool } from "./publish.js";
 import { emailReady, sendVideoEmail } from "./email.js";
@@ -74,6 +75,7 @@ async function mainVideo() {
   const { duration } = renderNarratedVideo({ sourceMp4: src, clipStart, narrationMp3: files.audio, words, profile: cfg.profile, headline: script.headline, assPath: files.ass, outMp4: files.video });
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "1", "-i", files.video, "-frames:v", "1", files.cover]);
   console.log(`[video] ${files.video} (${duration.toFixed(1)}s)`);
+  if (cfg.vinheta?.ativa && appendVinheta(files.video, path.resolve(cfg.vinheta.arquivo))) console.log("[video] vinheta colada no fim");
 
   const story = { id: `nasa-${video.id}`, title: video.title, link: `https://images.nasa.gov/details/${encodeURIComponent(video.id)}`, source: "NASA", category: "ciencia" };
   const record = { ...story, voice: voice.name, mode: "video", createdAt: new Date().toISOString(), script };
@@ -178,7 +180,7 @@ async function main() {
   if (!story.title) story.title = articleText.split("\n")[0]?.slice(0, 120) || story.link;
 
   // 3. Roteiro
-  const script = await writeScript(story, articleText, cfg.script);
+  const script = await writeScript(story, articleText, { ...cfg.script, vinheta: Boolean(cfg.vinheta?.ativa) });
   console.log(`[roteiro] ${script.narration.split(/\s+/).length} palavras: ${script.headline}`);
 
   // 4. Capa, narração e vídeo
@@ -217,6 +219,7 @@ async function main() {
     outMp4: files.video,
   });
   console.log(`[video] ${files.video} (${duration.toFixed(1)}s) ${segments.join(" | ")}`);
+  if (cfg.vinheta?.ativa && appendVinheta(files.video, path.resolve(cfg.vinheta.arquivo))) console.log("[video] vinheta colada no fim");
 
   const record = { id: story.id, title: story.title, link: story.link, source: story.source, category: story.category, voice: voice.name, createdAt: new Date().toISOString(), script };
 

@@ -140,10 +140,17 @@ function learnings() {
   }
 }
 
+// Com a vinheta ativa, o "segue o Now" fica por conta dela: o roteiro termina no final marcante.
+function systemFor(cfg) {
+  if (!cfg.vinheta) return SYSTEM;
+  return SYSTEM.replace(/\n7\. ÚLTIMA FRASE \(sempre\):[^\n]*/, "\n7. NÃO termine com convite para seguir (\"segue o Now\" e parecidos): o vídeo já fecha com uma vinheta que faz isso. A última frase é o final marcante ou a fonte.")
+    .replace(" Amanhã tem outra dessas. Segue o Now.", "");
+}
+
 export async function writeScript(story, articleText, cfg) {
   for (const p of providers(cfg)) {
     try {
-      const s = validate(await callModel(p, { system: SYSTEM + learnings(), user: userPrompt(story, articleText, cfg), schema: SCHEMA, cfg, effort: cfg.claudeEffort || "medium" }));
+      const s = validate(await callModel(p, { system: systemFor(cfg) + learnings(), user: userPrompt(story, articleText, cfg), schema: SCHEMA, cfg, effort: cfg.claudeEffort || "medium" }));
       console.log(`[roteiro] escrito por ${p}`);
       return s;
     } catch (err) {
