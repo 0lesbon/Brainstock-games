@@ -175,9 +175,7 @@
   "voice": {
     "provider": "elevenlabs",
     "fixed": "own",
-    "_fixed": "\"own\": todos os vídeos com a sua voz (ELEVENLABS_VOICE_ID). Tire esta linha para voltar a alternar vozes.",
-    "ownVoiceId": "UrNG0CFBfKnS8UA14R0J",
-    "_ownVoiceId": "Sua voz clonada na ElevenLabs (\"Johnny Persil - voz limpa\"). Tem prioridade sobre o secret ELEVENLABS_VOICE_ID.",
+    "_fixed": "\"own\": todos os vídeos com a sua voz (secret MY_VOICE_ID; se faltar, ELEVENLABS_VOICE_ID). Tire esta linha para voltar a alternar vozes.",
     "_provider": "elevenlabs (padrão) | google | misto. Na ElevenLabs: vozes padrão na maioria dos vídeos e a sua voz (secret ELEVENLABS_VOICE_ID) a cada \"ownVoiceEvery\" vídeos",
     "ownVoiceEvery": 3,
     "googleSpeakingRate": 1.1,

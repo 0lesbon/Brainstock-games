@@ -9,7 +9,7 @@ import fs from "node:fs";
 export function pickVoice(voiceCfg, index) {
   const provider = voiceCfg.provider || "google";
   const google = (voiceCfg.googleVoices || []).map((v) => ({ provider: "google", ...v }));
-  const own = (voiceCfg.ownVoiceId || process.env.ELEVENLABS_VOICE_ID || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const own = (process.env.MY_VOICE_ID || process.env.ELEVENLABS_VOICE_ID || "").split(",").map((s) => s.trim()).filter(Boolean);
   const defaults = (voiceCfg.defaultVoices || []).map((v) => ({ provider: "elevenlabs", ...v }));
   const mine = own.map((id) => ({ provider: "elevenlabs", name: "sua voz", id }));
   const eleven = [...mine, ...defaults];

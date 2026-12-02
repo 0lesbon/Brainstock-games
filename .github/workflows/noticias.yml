@@ -88,6 +88,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE_ID: ${{ secrets.MY_VOICE_ID }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -113,7 +114,7 @@ jobs:
           if [ "$INPUT_MODO" = "newsletter" ]; then ARGS+=(--modo newsletter); fi
           # vinheta: gera uma vez a vinheta de encerramento (fica no artefato para aprovar e salvar em marca/)
           if [ "$INPUT_MODO" = "vozes" ]; then node src/vozes.js; exit 0; fi
-          if [ "$INPUT_MODO" = "vinheta" ]; then node src/vinheta.js --out out/vinheta/vinheta.mp4; exit 0; fi
+          if [ "$INPUT_MODO" = "vinheta" ]; then node src/vozes.js; node src/vinheta.js --out out/vinheta/vinheta.mp4; exit 0; fi
           node src/run.js "${ARGS[@]}"
 
       - name: Guardar o vídeo como artefato do workflow
