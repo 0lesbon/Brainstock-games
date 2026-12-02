@@ -61,7 +61,7 @@ TOM DE VOZ (obrigatório): AMIGO CONTANDO UMA HISTÓRIA NO BAR, com o SUSPENSE d
 - Pode ter reação humana curta e espontânea quando couber ("Pois é.", "Treze mil anos.", "Sério."), no máximo uma por vídeo.
 - Nomes de instituição, cientista e revista só se forem essenciais e no fim; o que importa é a história.
 - Números grandes por extenso e em contraste ("cinco vacas… duas mil").
-- A última frase da história deve se ligar ao gancho do começo (loop), antes do convite para seguir.
+- A última frase da história deve se ligar ao gancho do começo (loop).
 
 EXEMPLO DO TOM CERTO (copie o ESTILO, nunca os fatos):
 "Largaram cinco vacas numa ilha no meio do nada. Cento e cinquenta anos depois? Duas mil. Sem ninguém cuidar. A ilha fica no Oceano Índico, longe de tudo. Nenhum veterinário, nenhum fazendeiro. Era de esperar que elas ficassem doentes, de tanto cruzar entre parentes. Não ficaram. O DNA mostrou que elas já chegaram preparadas, herança das vacas da Europa. Cinco vacas. Duas mil. Ninguém ajudou. Amanhã tem outra dessas. Segue o Now."
@@ -147,11 +147,21 @@ function systemFor(cfg) {
     .replace(" Amanhã tem outra dessas. Segue o Now.", "");
 }
 
+const NO_CTA = `\n\nIMPORTANTE (vale mais do que qualquer orientação acima, inclusive os aprendizados): a narração NÃO pode terminar com convite para seguir ("segue o Now", "siga para não perder", "segue a gente" etc.). O vídeo fecha com uma vinheta que já faz isso. Termine no final marcante ou na fonte.`;
+
+// Rede de segurança: tira do fim da narração frases de "segue/siga..." (a vinheta já pede para seguir).
+export function stripFollowCta(text) {
+  const parts = text.trim().split(/(?<=[.!?…])\s+/);
+  while (parts.length > 1 && /\b(segu[ea]|sig[ao]|seguir|me siga)\b/i.test(parts[parts.length - 1]) && /\b(now|perfil|perder|mais|próxima|amanhã|aqui|gente|canal)\b/i.test(parts[parts.length - 1])) parts.pop();
+  return parts.join(" ");
+}
+
 export async function writeScript(story, articleText, cfg) {
   for (const p of providers(cfg)) {
     try {
-      const s = validate(await callModel(p, { system: systemFor(cfg) + learnings(), user: userPrompt(story, articleText, cfg), schema: SCHEMA, cfg, effort: cfg.claudeEffort || "medium" }));
+      const s = validate(await callModel(p, { system: systemFor(cfg) + learnings() + (cfg.vinheta ? NO_CTA : ""), user: userPrompt(story, articleText, cfg), schema: SCHEMA, cfg, effort: cfg.claudeEffort || "medium" }));
       console.log(`[roteiro] escrito por ${p}`);
+      if (cfg.vinheta) s.narration = stripFollowCta(s.narration);
       return s;
     } catch (err) {
       console.warn(`[roteiro] ${p} falhou (${err.message})`);
