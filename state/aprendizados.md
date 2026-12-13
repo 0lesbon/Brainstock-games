@@ -1,6 +1,6 @@
-## Atualizado em 06/12/2026
+## Atualizado em 13/12/2026
 
-Dados novos (22/11–06/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual, fora do Metricool). No TikTok vieram 8 vídeos sem legenda (não dá para ligar ao título): 12 a 418 visualizações, mediana ~280, 0 compartilhamentos. Pouco dado: nada novo vira regra nesta semana; vale o que está abaixo (base 26/11).
+Dados (29/11–13/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual). No TikTok, nenhum vídeo novo desde 01/12 (os 3 do período: 12, 344 e 418 visualizações, 36–47 s, 0 compartilhamentos). Sem dado novo: nada muda nas regras; vale a base abaixo.
 
 ## Base anterior (26/11/2026)
 
