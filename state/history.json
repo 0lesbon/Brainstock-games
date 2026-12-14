@@ -1527,6 +1527,17 @@
       "createdAt": "2026-12-14T17:35:38.531Z",
       "videoUrl": "https://github.com/0lesbon/Brainstock-games/releases/download/video-e518ae51802b5b0d/video.mp4",
       "emailedAt": "2026-12-14T17:35:51.766Z"
+    },
+    {
+      "id": "feadc9f5b3ebe4f9",
+      "title": "Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT",
+      "link": "https://g1.globo.com/tecnologia/noticia/2026/12/14/voce-fala-a-ia-faz-openai-lanca-ferramenta-que-controla-o-computador-por-voz-e-promete-ser-26-vezes-mais-rapida-que-o-chatgpt.ghtml",
+      "source": "g1",
+      "category": "tecnologia",
+      "voice": "sua voz",
+      "createdAt": "2026-12-14T20:34:40.833Z",
+      "videoUrl": "https://github.com/0lesbon/Brainstock-games/releases/download/video-feadc9f5b3ebe4f9/video.mp4",
+      "emailedAt": "2026-12-14T20:34:47.005Z"
     }
   ]
 }
