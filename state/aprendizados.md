@@ -1,6 +1,6 @@
-## Atualizado em 13/12/2026
+## Atualizado em 20/12/2026
 
-Dados (29/11–13/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual). No TikTok, nenhum vídeo novo desde 01/12 (os 3 do período: 12, 344 e 418 visualizações, 36–47 s, 0 compartilhamentos). Sem dado novo: nada muda nas regras; vale a base abaixo.
+Dados (06/12–20/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual), e o TikTok não teve vídeo novo no período. Terceira semana sem dado novo: nada muda nas regras; vale a base abaixo.
 
 ## Base anterior (26/11/2026)
 
