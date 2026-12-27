@@ -1,6 +1,6 @@
-## Atualizado em 20/12/2026
+## Atualizado em 27/12/2026
 
-Dados (06/12–20/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual), e o TikTok não teve vídeo novo no período. Terceira semana sem dado novo: nada muda nas regras; vale a base abaixo.
+Dados (13/12–27/12): o Metricool não devolveu métricas do Instagram nem do YouTube (postagem manual), e o TikTok não teve vídeo novo no período. Quarta semana sem dado novo: nada muda nas regras; vale a base abaixo.
 
 ## Base anterior (26/11/2026)
 
