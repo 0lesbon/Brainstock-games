@@ -265,7 +265,9 @@
     "startHour": 8,
     "endHour": 19,
     "videosPerDay": 4,
-    "minHoursBetween": 2.5
+    "minHoursBetween": 2.5,
+    "pausado": true,
+    "_pausado": "true = o cron do GitHub não gera vídeo (pausa pedida pelo usuário em 31/12/2026). Volte para false para retomar."
   },
   "videoNews": {
     "_info": "Modo vídeo narrado: vídeos completos da NASA (domínio público) com narração explicando o que aparece na tela.",

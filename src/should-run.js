@@ -33,7 +33,8 @@ const hoursSince = last ? (now - last) / 3600000 : Infinity;
 
 let run = true;
 let why = "liberado";
-if (hour < sched.startHour || hour >= sched.endHour) (run = false), (why = `fora da janela ${sched.startHour}h-${sched.endHour}h (agora ${hour}h)`);
+if (sched.pausado) (run = false), (why = "vídeos pausados (config.json -> schedule.pausado)");
+else if (hour < sched.startHour || hour >= sched.endHour) (run = false), (why = `fora da janela ${sched.startHour}h-${sched.endHour}h (agora ${hour}h)`);
 else if (today >= sched.videosPerDay) (run = false), (why = `já saíram ${today} vídeos hoje`);
 else if (hoursSince < sched.minHoursBetween) (run = false), (why = `último vídeo há ${hoursSince.toFixed(1)} h`);
 
